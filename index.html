@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name= "viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-        <link rel="icon" href="./img/icon.png" type="./img/icon.png">
-
-        <title>Calculator</title>
-    </head>
-    <body>
-        <div class="outer-container">
-        <div class="container">
-            <div class="panel">
-                <div class ="inner-panel"></div>
-             </div>
-
-            <div class ="buttons">
-                <div id="number-btn">
-                    <button>7</button>
-                    <button>8</button>
-                    <button>9</button>
-                    <button id ="operator">+</button>
-                    <button>4</button>
-                    <button>5</button>
-                    <button>6</button>
-                    <button id  ="operator" style="padding:25px;">-</button>
-                    <button>1</button>
-                    <button>2</button>
-                    <button>3</button>
-                    <button id ="operator">x</button>
-                    <button>0</button>
-                    <button id ="decimal" style = "padding:25px;">.</button>
-                    <button id = "operator" style = "padding:25px;">^</button>
-                    <button id ="operator" style="padding:25px;">/</button>
-                </div>
-                <div id="clear" >
-                      <button id="equals">=</button>
-                    <button id="backspace">C</button>
-                    <button id="clear-all">AC</button>
-                </div>
-
-            </div>    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple calculator that works with clicks, taps and the keyboard.">
+    <title>Calculator</title>
+    <link rel="icon" type="image/png" href="./img/icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="calculator">
+        <div class="screen">
+            <div id="history"></div>
+            <div id="display" role="status">0</div>
         </div>
-        <script src="js.js"></script>
-    </body>
-    <footer><a href ="https://github.com/novadar-star" target="_blank"><img src="./img/github.png " >Made by Darla Nova</footer>
 
-   
+        <div class="keys">
+            <button type="button" class="clear" data-key="AC" aria-label="All clear">AC</button>
+            <button type="button" class="clear" data-key="C" aria-label="Delete last digit">C</button>
+            <button type="button" class="operator" data-key="^" aria-label="To the power of">^</button>
+            <button type="button" class="operator" data-key="/" aria-label="Divide">÷</button>
+
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" class="operator" data-key="*" aria-label="Multiply">×</button>
+
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" class="operator" data-key="-" aria-label="Subtract">−</button>
+
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" class="operator" data-key="+" aria-label="Add">+</button>
+
+            <button type="button" class="wide" data-key="0">0</button>
+            <button type="button" data-key="." aria-label="Decimal point">.</button>
+            <button type="button" class="equals" data-key="=" aria-label="Equals">=</button>
+        </div>
+    </main>
+
+    <footer>
+        <a href="https://github.com/novadar-star"><img src="./img/github.png" alt="">Made by Darla Nova</a>
+    </footer>
+    <script src="js.js"></script>
+</body>
 </html>

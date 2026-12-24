@@ -1,152 +1,120 @@
-*{
+* {
     box-sizing: border-box;
-
 }
 
-body{
-    overflow: hidden;
-    background-color: #FADDA1;
-}
-
-.outer-container{
-    border: 5px solid #985812;
-    background-color: #F7941D;
-    width: 440px;
-    height: 500px;
-    margin: auto;
-    margin-top: 10px;
-    height: 580px;
-    border-radius: 30px;
-    box-shadow: 6px 6px #bab4b4;
-
-}
-.container {
-    border: 5px solid #F7941D;
+body {
+    margin: 0;
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
-    width: 420px;
-    height: auto;
-    margin: 15px auto;
-    padding:10px;
-    border-radius: 30px;
-    background-color: #FCB92D;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    background: #fadda1;
+    color: #3d1b00;
+    font-family: system-ui, sans-serif;
 }
 
-.panel {
-display: flex;
-border: 4px solid #5D2A00;
-border-radius:2px;
-background-color: #9CE4FA;
-height: 130px;
-margin: 25px 0;
-padding: 10px;
+.calculator {
+    width: min(100%, 24rem);
+    padding: 1.25rem;
+    border: 5px solid #985812;
+    border-radius: 1.9rem;
+    background: #fcb92d;
+    box-shadow: 6px 6px #d3a75c;
 }
 
-.inner-panel     {
-    background-color: #BEF7FF;
-    width: 360px; 
-    font-size: 35px;
-    text-align: right;
+.screen {
+    min-height: 7.5rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    
-
+    margin-bottom: 1.1rem;
+    padding: 0.75rem;
+    border: 4px solid #5d2a00;
+    border-radius: 0.4rem;
+    background: #bef7ff;
+    text-align: right;
 }
 
- .buttons{
-    display: flex;
- }
+#history {
+    min-height: 1.5rem;
+    overflow-wrap: anywhere;
+}
 
-.number-btn {
-width:  100%;       
-flex-wrap: wrap;
-display: flex;
-padding: 7px 5px 5px 0;
-overflow: hidden;
-justify-content: center;
-align-content: flex-start;
+#display {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
 
+#display.long {
+    font-size: 1.5rem;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
 }
 
 button {
+    min-height: 3.75rem;
+    border: 4px solid #5d2a00;
+    border-radius: 0.75rem;
+    background: #fadda1;
+    color: inherit;
+    font: inherit;
+    font-size: 1.4rem;
     cursor: pointer;
-    padding: 23px;
-    margin:2px;
-    font-size: 20px;
-    font-weight: 300;
-    background-color: #FADDA1;
-    border:4px solid #5D2A00;
-    border-radius: 10px;
+    touch-action: manipulation; /* no zoom on quick double taps */
 }
 
-button:hover{
-    background-color: #f1c670;
-
+button:hover {
+    background: #f1c670;
 }
 
-div .number-btn{
-    margin: auto;
+button:active {
+    transform: translateY(2px);
 }
 
+.operator {
+    background: #ceeaf2;
+}
 
-footer{
-    margin-top: 100px;
-    margin:10px;
-    text-align: center;
+.operator:hover,
+.operator.active {
+    background: #8dcada;
+}
+
+.clear,
+.equals {
+    background: pink;
+}
+
+.clear:hover,
+.equals:hover {
+    background: #e695a3;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+footer a {
     display: flex;
-    justify-content: center;
-    font-size: 13px;
-
-}
-img {
-width:15px; margin: 0 5px;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
 }
 
-footer img:hover {
- transform: scale(1.2);
- cursor: pointer;
-
+footer img {
+    width: 1.1rem;
 }
 
-a{
-    text-decoration: none;
-    color: black
+:focus-visible {
+    outline: 3px solid #1d5fa8;
+    outline-offset: 2px;
 }
-
-
-
-#operator{
-    background-color:#ceeaf2;
-}
-#operator:hover{
-    background-color:#8dcada;
-}
-
-#clear{
-    font-size: 2px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    margin-right: 12px;
-    justify-content: center;
-   
-
-}
-#clear button{
-   background-color: pink;
-    height:110px;
-
-}
-
-#clear button:hover{
-       background-color: rgb(230, 149, 163);
-
-}
-
-
-footer{
-    margin: 20px;
-}
-
-

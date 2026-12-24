@@ -1,154 +1,133 @@
-const numBtn = document.querySelector("#number-btn")
-const operBtn = document.querySelector("#operator")
-const screen = document.querySelector(".inner-panel")
-const clearBtn = document.querySelector("#clear")
+const MAX_DIGITS = 12;
+const SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
 
-let firstNum= 0;
-let secondNum, operator;
-let current = 1;
+const display = document.querySelector("#display");
+const history = document.querySelector("#history");
+const keys = document.querySelector(".keys");
 
-//bugs:
-/*
-raise function doesnt work (maybe bc of 1 parameter only)
-*/
+let current; // what is on the screen, as text
+let first; // the number before the operator
+let operator;
+let startFresh; // true when the next digit begins a new number
 
-function operate(first, second, operator){
-    let num1 = +first,
-    num2 = +second;
-    let result;
+function reset() {
+    current = "0";
+    first = null;
+    operator = null;
+    startFresh = true;
+    history.textContent = "";
+}
 
-     switch(operator){
-        case "+":
-            result =  add(num1, num2)
-            break;
-        case "-":
-            result = subtract(num1, num2)
-            break;
-        case "x":
-            result = multiply(num1, num2)
-            break;
-        case "/":
-            result = divide(num1, num2)
-            break;
-        case "^":
-            result = raise(num1, num2)
-            break;
-        default:
-            alert("Error occured!")
-            }
-    if (result === ""){ //if  string..return
-        return result
+function operate(a, b, sign) {
+    switch (sign) {
+        case "+": return a + b;
+        case "-": return a - b;
+        case "*": return a * b;
+        case "/": return a / b;
+        case "^": return a ** b;
     }
+}
 
-    return Math.round((result + Number.EPSILON) * 100) / 100
+// Rounds away computer noise, so 0.1 + 0.2 shows 0.3
+function format(number) {
+    const rounded = Number(number.toPrecision(MAX_DIGITS));
+    return String(Object.is(rounded, -0) ? 0 : rounded);
+}
 
-    }
+function show() {
+    display.textContent = current.replace("-", "−").replace("e−", "e-");
+    display.classList.toggle("long", current.length > 13);
+    keys.querySelectorAll(".operator").forEach((key) =>
+        key.classList.toggle("active", startFresh && operator === key.dataset.key),
+    );
+}
 
+function fail(message) {
+    reset();
+    current = message;
+}
 
+function hasError() {
+    return Number.isNaN(Number(current));
+}
 
-
-let latestClick = 0; //number = 0 operator 1
-
-function clickedEquals(){
-    if(operator === undefined){ 
+function pressDigit(digit) {
+    if (startFresh) {
+        if (!operator) history.textContent = "";
+        current = digit === "." ? "0." : digit;
+        startFresh = false;
         return;
     }
-    else if(latestClick === 0){
-        screen.innerText = "" + operate(firstNum, screen.innerText, operator)
-        current = 2;
+    if (digit === "." && current.includes(".")) return;
+    if (current.replace(/\D/g, "").length >= MAX_DIGITS) return;
+    current = current === "0" && digit !== "." ? digit : current + digit;
+}
+
+// Works out "first operator current". Returns false if there is no answer.
+function calculate() {
+    const second = Number(current);
+    if (operator === "/" && second === 0) {
+        fail("Can't divide by 0");
+        return false;
     }
-   
-}
-
-
-function numBtnClick(target){
-    if(current === 2){ //if current screen is clicked with anthing other than num and oper
-        clearFields()
+    const result = operate(first, second, operator);
+    if (!Number.isFinite(result)) {
+        fail(Number.isNaN(result) ? "No real answer" : "Too big");
+        return false;
     }
-    
-    screen.innerText += target.innerText;
-    latestClick = 0;
-
+    current = format(result);
+    return true;
 }
 
-function operButtonClick(target){
-    if(operator !== undefined && latestClick === 0){ //if oper is define and latestClick is 0(clicked a button)
-        screen.innerText =  operate(firstNum, screen.innerText, operator)
-    }
-    firstNum = screen.innerText;
-    operator = target.innerText;
-    current = 2;
-   // alert(`firstNum: ${firstNum} and operator ${operator}`);
-
-    latestClick =1
+function pressOperator(sign) {
+    if (hasError()) return;
+    if (operator && !startFresh && !calculate()) return;
+    first = Number(current);
+    current = format(first);
+    operator = sign;
+    startFresh = true;
+    history.textContent = `${current} ${SYMBOLS[sign]}`;
 }
 
-
-function backspace(){
- if(screen.innerText > 0){ //if type more than 0 characters
-    screen.innerText = screen.innerText.slice(0,-1)
- }
+function pressEquals() {
+    if (!operator || startFresh) return;
+    const sum = `${format(first)} ${SYMBOLS[operator]} ${format(Number(current))} =`;
+    if (!calculate()) return;
+    history.textContent = sum;
+    first = null;
+    operator = null;
+    startFresh = true;
 }
 
-function clearFields(){
-    //convert number to tring then use slice
-     if(screen.innerText > 0){
-    screen.innerText = screen.innerText.slice(-1,0)
-     }
-    current = 1;
-
+function pressBackspace() {
+    if (hasError()) return reset();
+    if (startFresh) return;
+    current = current.length > 1 ? current.slice(0, -1) : "0";
 }
 
-numBtn.addEventListener("click", (e)=>{
-    let target = e.target;
-    if(target.id === "number-btn"){  //returns the button itself
-        return
-    }
-    else if(target.id === "operator"){
-        operButtonClick(target)
-    }
-    else{
-        numBtnClick(target)
-    }
-})
-
-clearBtn.addEventListener("click", (e)=>{
- let target = e.target;
- if (target.id === "backspace"){
-   backspace()
- }
- else if(target.id === "clear-all"){
-    clearFields()
-    window.top.location = window.top.location  
- }
-else if(target.id === "equals"){
-    clickedEquals()
-}
-    operator == undefined
-})
-
-function add(a,b){
-    return a + b
-}
-function subtract(a,b){
-    return a-b
-}
-function multiply(a,b){
-    return a*b
-}
-function divide(a,b){
-    if(b == 0){    
-        let message =  "Dont divide by zero!"
-        alert(message)
-    }
-    else{
-        return ((a/b).toFixed(2))
-    }
-
-}
-function raise(a,b){
-
-    return Math.pow(a,b)
-
+function press(key) {
+    if (/^[\d.]$/.test(key)) pressDigit(key);
+    else if (key in SYMBOLS) pressOperator(key);
+    else if (key === "=") pressEquals();
+    else if (key === "C") pressBackspace();
+    else if (key === "AC") reset();
+    show();
 }
 
+keys.addEventListener("click", (event) => {
+    const key = event.target.closest("button")?.dataset.key;
+    if (key) press(key);
+});
+
+const KEYBOARD = { Enter: "=", Backspace: "C", Escape: "AC", x: "*" };
+
+document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = KEYBOARD[event.key] ?? event.key;
+    if (!keys.querySelector(`[data-key="${CSS.escape(key)}"]`)) return;
+    event.preventDefault(); // stops Enter from also pressing the focused button
+    press(key);
+});
+
+reset();
+show();
